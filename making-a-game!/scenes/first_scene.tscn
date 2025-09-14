@@ -1,3 +1,53 @@
-[gd_scene format=3 uid="uid://sm78aiop83tg"]
+[gd_scene load_steps=6 format=3 uid="uid://sm78aiop83tg"]
+
+[ext_resource type="Script" uid="uid://b5v3eprhixfvb" path="res://scenes/character_body_3d.gd" id="1_mgu5x"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_laijt"]
+sky_top_color = Color(0.490221, 0.618322, 0.936048, 1)
+sky_horizon_color = Color(0.999051, 0.44288, 0.748052, 1)
+sky_curve = 0.0512265
+ground_bottom_color = Color(0.0473108, 0.0507698, 0.292182, 1)
+ground_horizon_color = Color(1, 0.448195, 0.72515, 1)
+ground_curve = 0.0127456
+
+[sub_resource type="Sky" id="Sky_mgu5x"]
+sky_material = SubResource("ProceduralSkyMaterial_laijt")
+
+[sub_resource type="Environment" id="Environment_j4aoe"]
+background_mode = 2
+sky = SubResource("Sky_mgu5x")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cmunl"]
+radius = 1.0
+height = 5.0
 
 [node name="first scene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_j4aoe")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="floor" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(50, 1, 50)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+script = ExtResource("1_mgu5x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("CapsuleShape3D_cmunl")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+size = Vector3(2, 5, 2)
+
+[node name="Neck" type="Node3D" parent="CharacterBody3D"]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Neck"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 6.11841, 0)
